@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אתגר אלופי הדקדוק בערבית | تحدّي أبطال النحو العربي</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="bg-shape bg1"></div>
+  <div class="bg-shape bg2"></div>
+
+  <main class="container">
+    <section id="screen-start" class="screen active card hero">
+      <div class="badge">מבחן אינטראקטיבי | اختبار تفاعلي</div>
+      <h1>אתגר אלופי הדקדוק בערבית<br><span class="sub-ar">تحدّي أبطال النحو العربي</span></h1>
+      <p class="lead">
+        חדר בריחה לימודי: פותרים שאלות בדקדוק בערבית, מפצחים קודים, פותחים מנעולים ומסיימים עם תעודת הצלחה אישית.<br>
+        <span class="arabic block">غرفة هروب تعليمية: أجيبوا عن أسئلة في قواعد اللغة العربية، فكّوا الشيفرات، افتحوا الأقفال، واحصلوا في النهاية على شهادة نجاح شخصية.</span>
+      </p>
+      <div class="input-group">
+        <label for="studentName">יש להזין שם מלא כדי להתחיל | أدخل الاسم الكامل للبدء</label>
+        <input id="studentName" type="text" placeholder="למשל: שאדי חרבאט | مثال: شادي خرباط" />
+      </div>
+      <div class="actions">
+        <button id="startBtn" class="btn primary">כניסה לחדר הראשון | الدخول إلى الغرفة الأولى</button>
+      </div>
+      <p id="startError" class="error hidden">יש להזין שם מלא כדי להתחיל. | يجب إدخال الاسم الكامل للبدء.</p>
+    </section>
+
+    <section id="screen-room1" class="screen card">
+      <div class="topline">
+        <span class="pill">חדר 1 | الغرفة 1</span>
+        <span class="student-pill" id="studentDisplay1"></span>
+      </div>
+      <h2>החדר הראשון: המנעול האותי<br><span class="sub-ar">الغرفة الأولى: القفل الحرفي</span></h2>
+      <p>
+        בחר/י את התשובה הנכונה בכל שאלה. קוד הפתיחה הוא צירוף האות של התשובה הראשונה עם האות של התשובה השנייה, בלי רווחים.<br>
+        <span class="arabic block">اختر/ي الإجابة الصحيحة في كل سؤال. رمز الفتح هو دمج حرف إجابة السؤال الأول مع حرف إجابة السؤال الثاني من دون فراغات.</span>
+      </p>
+
+      <div class="question-block">
+        <h3>1. מהו <span class="arabic">جمع التكسير</span> הנכון של המילה <span class="arabic">طالب</span>?<br><span class="arabic">ما هو جمع التكسير الصحيح لكلمة طالب؟</span></h3>
+        <label class="option"><input type="radio" name="q1" value="א" /> א. <span class="arabic">طلاب</span></label>
+        <label class="option"><input type="radio" name="q1" value="ב" /> ב. <span class="arabic">طالبة</span></label>
+        <label class="option"><input type="radio" name="q1" value="ג" /> ג. <span class="arabic">مكتبة</span></label>
+        <label class="option"><input type="radio" name="q1" value="ד" /> ד. <span class="arabic">دارس</span></label>
+      </div>
+
+      <div class="question-block">
+        <h3>2. איזו מהמילים הבאות היא <span class="arabic">فعل ماضٍ</span>?<br><span class="arabic">أيُّ كلمةٍ من الكلمات الآتية هي فعلٌ ماضٍ؟</span></h3>
+        <label class="option"><input type="radio" name="q2" value="א" /> א. <span class="arabic">يكتب</span></label>
+        <label class="option"><input type="radio" name="q2" value="ב" /> ב. <span class="arabic">اكتب</span></label>
+        <label class="option"><input type="radio" name="q2" value="ג" /> ג. <span class="arabic">كتب</span></label>
+        <label class="option"><input type="radio" name="q2" value="ד" /> ד. <span class="arabic">كاتب</span></label>
+      </div>
+
+      <div class="lock-box">
+        <label for="room1Code">הזן/י את שתי האותיות לפתיחת הדלת | أدخل/ي الحرفين لفتح الباب</label>
+        <input id="room1Code" type="text" maxlength="2" placeholder="למשל: אג | مثال: אג" />
+        <button id="room1Btn" class="btn primary">פתיחת הדלת ומעבר | افتح الباب وانتقل</button>
+        <p id="room1Error" class="error hidden">הקוד שגוי. בדוק/י שוב את התשובות ואת סדר האותיות. | الرمز غير صحيح. راجع/ي الإجابات وترتيب الحروف.</p>
+      </div>
+    </section>
+
+    <section id="screen-room2" class="screen card">
+      <div class="topline">
+        <span class="pill">חדר 2 | الغرفة 2</span>
+        <span class="student-pill" id="studentDisplay2"></span>
+      </div>
+      <h2>החדר השני: הכספת הדיגיטלית<br><span class="sub-ar">الغرفة الثانية: الخزنة الرقمية</span></h2>
+      <p>
+        לפניך 3 שאלות קצרות. הפתרונות יוצרים את רצף הספרות לפתיחת הכספת.<br>
+        <span class="arabic block">أمامك 3 أسئلة قصيرة. الإجابات الصحيحة تكوّن تسلسل الأرقام لفتح الخزنة.</span>
+      </p>
+
+      <div class="question-block compact">
+        <h3>1. מה מספר המין של שם העצם <span class="arabic">شمس</span>?<br><span class="arabic">ما جنس الاسم شمس؟</span></h3>
+        <p>הקלד/י 1 עבור זכר, 2 עבור נקבה.<br><span class="arabic">اكتب/ي 1 للمذكر و2 للمؤنث.</span></p>
+        <input id="r2a" type="number" min="1" max="2" placeholder="1 או 2 | 1 أو 2" />
+      </div>
+
+      <div class="question-block compact">
+        <h3>2. כמה מילות יחס יש במשפט: <span class="arabic">ذهب الطالب إلى المدرسة</span>?<br><span class="arabic">كم حرف جرّ في الجملة: ذهب الطالب إلى المدرسة؟</span></h3>
+        <p>הקלד/י את מספר מילות היחס במשפט.<br><span class="arabic">اكتب/ي عدد حروف الجر في الجملة.</span></p>
+        <input id="r2b" type="number" min="0" max="9" placeholder="מספר | رقم" />
+      </div>
+
+      <div class="question-block compact">
+        <h3>3. מה מספר הגוף של הפועל <span class="arabic">نكتب</span>?<br><span class="arabic">ما عدد الفاعلين في الفعل نكتب؟</span></h3>
+        <p>הקלד/י 1 ליחיד, 2 לזוגי, 3 לרבים.<br><span class="arabic">اكتب/ي 1 للمفرد، 2 للمثنى، 3 للجمع.</span></p>
+        <input id="r2c" type="number" min="1" max="3" placeholder="מספר | رقم" />
+      </div>
+
+      <div class="lock-box grid-3">
+        <div>
+          <label for="room2Code">קוד הכספת | رمز الخزنة</label>
+          <input id="room2Code" type="text" maxlength="3" placeholder="123" />
+        </div>
+        <div class="span-2 actions inline-end">
+          <button id="room2Btn" class="btn primary">הכנס קוד ופתח כספת | أدخل الرمز وافتح الخزنة</button>
+        </div>
+        <p id="room2Error" class="error hidden span-3">הקוד שגוי. חזור/י לשאלות ופתור/י שוב בזהירות. | الرمز غير صحيح. ارجع/ي إلى الأسئلة وحاول/ي مرة أخرى.</p>
+      </div>
+    </section>
+
+    <section id="screen-room3" class="screen card">
+      <div class="topline">
+        <span class="pill">חדר 3 | الغرفة 3</span>
+        <span class="student-pill" id="studentDisplay3"></span>
+      </div>
+      <h2>החדר האחרון: חידת הבלש הלשוני<br><span class="sub-ar">الغرفة الأخيرة: لغز المحقّق اللغوي</span></h2>
+      <div class="story-box">
+        <p>
+          תלמיד כתב את המשפט: <span class="arabic">الطالباتُ مجتهداتٌ في الصف</span>.<br>
+          <span class="arabic">كتب أحد الطلاب الجملة: الطالباتُ مجتهداتٌ في الصف.</span>
+        </p>
+        <p>
+          כדי לפתוח את התיבה האחרונה, צריך לזהות לפי הסדר:<br>
+          <span class="arabic">لفتح الصندوق الأخير، يجب تحديد ما يلي بالترتيب:</span>
+        </p>
+        <ol>
+          <li>כמה שמות עצם יש במשפט<br><span class="arabic">كم اسمًا يوجد في الجملة</span></li>
+          <li>כמה מהם ברבים<br><span class="arabic">كم واحدًا منها في صيغة الجمع</span></li>
+          <li>כמה שמות תואר יש במשפט<br><span class="arabic">كم صفةً توجد في الجملة</span></li>
+          <li>כמה מילות יחס יש במשפט<br><span class="arabic">كم حرف جرّ يوجد في الجملة</span></li>
+        </ol>
+        <p>הקוד הסופי הוא 4 ספרות לפי הסדר הזה בדיוק.<br><span class="arabic">الرمز النهائي مكوّن من 4 أرقام وفق هذا الترتيب تمامًا.</span></p>
+      </div>
+
+      <div class="lock-box">
+        <label for="room3Code">הזן/י את הקוד הסופי | أدخل/ي الرمز النهائي</label>
+        <input id="room3Code" type="text" maxlength="4" placeholder="למשל: 2210 | مثال: 2210" />
+        <button id="room3Btn" class="btn primary">פתיחת התיבה הסופית | افتح الصندوق النهائي</button>
+        <p id="room3Error" class="error hidden">הקוד לא נכון. בדוק/י שוב את מבנה המשפט. | الرمز غير صحيح. راجع/ي تركيب الجملة.</p>
+      </div>
+    </section>
+
+    <section id="screen-certificate" class="screen card certificate-screen">
+      <div class="topline">
+        <span class="pill success">הושלם בהצלחה | تمّ بنجاح</span>
+      </div>
+      <div id="certificate" class="certificate">
+        <div class="cert-border">
+          <h2>תעודת הצלחה</h2>
+          <h3>אתגר אלופי הדקדוק בערבית<br><span class="sub-ar">شهادة نجاح - تحدّي أبطال النحو العربي</span></h3>
+          <p>הננו מאשרים כי התלמיד/ה:<br><span class="arabic block">نشهد بأن الطالب/ة:</span></p>
+          <div id="certStudentName" class="cert-name">שם התלמיד/ה</div>
+          <p>
+            השלים/ה בהצלחה את אתגר חדר הבריחה, פתר/ה את כל השאלות, פיצח/ה את כל הקודים והוכיח/ה שליטה יפה בדקדוק בערבית.<br>
+            <span class="arabic block">أكمل/أكملت بنجاح تحدّي غرفة الهروب، وحلّ/حلّت جميع الأسئلة، وفكّ/فكّت جميع الشيفرات، وأثبت/أثبتت إتقانًا جميلًا لقواعد اللغة العربية.</span>
+          </p>
+          <div class="cert-rank">הדרגה: בלש/ית דקדוק מצטיין/ת<br><span class="arabic block">الرتبة: محقّق/ة نحو متميّز/ة</span></div>
+          <div class="cert-footer">
+            <span id="certDate"></span>
+            <span>הוכן במיוחד עבורך | أُعدّت خصيصًا لك</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-box">
+        <p><strong>ציון | العلامة:</strong> <span id="finalScore">100</span></p>
+        <p><strong>זמן פתרון | وقت الحل:</strong> <span id="finalTime">00:00</span></p>
+      </div>
+
+      <div class="actions wrap">
+        <button id="downloadBtn" class="btn primary">הדפסת / שמירת התעודה | طباعة / حفظ الشهادة</button>
+        <button id="shareBtn" class="btn">שיתוף ב‑WhatsApp | مشاركة عبر واتساب</button>
+        <button id="restartBtn" class="btn ghost">התחל מחדש | ابدأ من جديد</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
